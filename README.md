@@ -1,12 +1,12 @@
 # biorun
 
-The cool tool for BIO! You don't need to mess with assembly or rust tooling. Write awesome programs for the BIO using Python or C!
+The cool tool for BIO! You don't need to mess with Assembly or Rust tooling. Write awesome programs for the BIO using Python or C!
 
 biorun is a C path and a Python path to the BIO, the four small RISC V cores that sit beside the main CPU of the Baochip 1x on the Dabao board. 
 
 Armstrong Subero, Apache License 2.0
 
-If you want to see the difference biorun makes, look at this comparison. Here we use a BIO to do create a UART transmitter. In Assembly we would have to write our assembly program, conver it to machine code, load those words into an array then run it from our program. With biorun we just write our protocol in C or Python and off we go!  
+If you want to see the difference biorun makes, look at this comparison. Here we use a BIO to create a UART transmitter. In Assembly we would have to write our assembly program, convert it to machine code, load those words into an array then run it from our program. With biorun we just write our protocol in C or Python and off we go!  
 
 Take a look at the difference:
 
@@ -14,7 +14,7 @@ Take a look at the difference:
 
 ## What it is
 
-The BIO was made so you could write your own protocols. The way its designed, a BIO core reads its upper sixteen registers as FIFOs, pins, events and a clock, which leaves assembly as the only comfortable way in. This repository gives you two other ways.
+The BIO was made so you could write your own protocols. The way it's designed, a BIO core reads its upper sixteen registers as FIFOs, pins, events and a clock, which leaves assembly as the only comfortable way in. This repository gives you two other ways.
 
 * From C, with bioc. Write an ordinary program for the Dabao SDK and hand any of its functions to a core with bio_run. bioc compiles those functions for the cores and rewrites every instruction a core would misread. That way you can use the BIO with ease and you get to experience the power of having access to multiple cores from C quite easily. 
 * From Python, with biorun in CircuitPython. Write the functions for the cores in code.py and start them with biorun.run. The firmware compiles them on the board the first time they run, so code.py is the only file on the drive. Works are on the way to have this added to MicroPython as well! So once you use Python on Dabao you'll be using biorun!
@@ -108,7 +108,7 @@ The Python compiler is itself plain Python, and people in the MicroPython commun
 
 ```
 c/bioc/            bioc.py, biocore.h, biorun.h
-c/examples/        oserial, SPI, I2C, servo, two blinks, three cores
+c/examples/        serial, SPI, I2C, servo, two blinks, three cores
 python/firmware/   baobio module source and the frozen biocomp.py and biorun.py
 python/examples/   serial, SPI, I2C, 1-Wire, WS2812, NEC, encoder, servo, I2S, CAN, PS/2, VGA
 docs/              the reference for each path
@@ -125,7 +125,7 @@ set CROSS=C:\Dabao-SDK\xpack-riscv-none-elf-gcc-15.2.0-1\bin\riscv-none-elf-
 
 Copy an example folder into the SDK's examples folder, run bioc on its main.c and build it with bao_flash as usual.
 
-The Python path needs a CircuitPython firmware for the Dabao with the baobio module and the two frozen files, as described in docs/python.md. From v11 of the port moving forward baorun will be frozen in.
+The Python path needs a CircuitPython firmware for the Dabao with the baobio module and the two frozen files, as described in docs/python.md. From v11 of the port moving forward biorun will be frozen in.
 
 ## Limits
 
